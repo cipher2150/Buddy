@@ -4,8 +4,7 @@ Condition monitoring and failure analysis for the emission aftertreatment system
 high-power diesel engines (marine propulsion / gensets). A Streamlit app computes NOx conversion
 efficiency, detects anomalies, classifies the fault type and estimates Remaining Useful Life (RUL).
 
-> **Live demo:** `https://<your-service>.onrender.com` _(placeholder)_
-> The free Render tier sleeps after 15 min idle — **the first load takes about 50 s**.
+> **Live demo:** [https://aftertreatment-health-monitor.onrender.com](https://aftertreatment-health-monitor.onrender.com)
 
 ![demo](docs/demo.png) <!-- placeholder: record a GIF of the app -->
 
