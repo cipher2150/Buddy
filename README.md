@@ -7,7 +7,7 @@ efficiency, detects anomalies, classifies the fault type and estimates Remaining
 > **Live demo:** `https://<your-service>.onrender.com` _(placeholder)_
 > The free Render tier sleeps after 15 min idle — **the first load takes about 50 s**.
 
-![demo](docs/demo.gif) <!-- placeholder: record a GIF of the app -->
+![demo](docs/demo.png) <!-- placeholder: record a GIF of the app -->
 
 > ⚠️ All data is **simulated** by a physics-inspired model. No real engine or OEM data is used.
 
