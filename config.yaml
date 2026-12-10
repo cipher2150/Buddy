@@ -1,0 +1,31 @@
+seed: 42
+
+fleet:
+  n_engines: 30
+  hours_min: 300
+  hours_max: 600
+  marine_fraction: 0.5        # rest are genset
+  start: "2026-01-01"
+
+# Faulty engines run to failure: onset is a random fraction of the run,
+# failure is the last sample. Severity ramps 0 -> 1 as ((t-onset)/(fail-onset))^power.
+faults:
+  classes: [healthy, catalyst_aging, injector_clog, nox_sensor_drift, dpf_overload, dpf_crack]
+  onset_frac: [0.25, 0.6]
+  severity_power: 1.5
+
+physics:
+  temp_tau_min: 8.0           # first-order thermal lag of SCR inlet temp
+  anr_target: 1.0             # ammonia-to-NOx ratio set point
+  dosing_min_temp_C: 200.0    # DEF dosing inhibited below this
+  eta_max: 0.95
+  soot_regen_threshold_g: 1200.0
+  regen_duration_min: 40
+  dp_a: 0.4                   # dP = flow_t/h * (a + b * soot_kg)
+  dp_b: 1.2
+
+sample:
+  n_engines: 8
+  hours_min: 250
+  hours_max: 350
+  path: data/sample.parquet
