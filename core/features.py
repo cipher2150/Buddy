@@ -99,7 +99,8 @@ def build_features(df: pd.DataFrame, dp_a: float = 0.4, dp_b: float = 1.2) -> pd
     for sig in ROLL_SIGNALS:  # loops over a fixed set of signals/windows, not rows
         for name, w in WINDOWS.items():
             m, s, sl = rolling_stats(base[sig].to_numpy(), w, gstart)
-            feats[f"{sig}_mean_{name}"], feats[f"{sig}_std_{name}"], feats[f"{sig}_slope_{name}"] = m, s, sl
+            for stat, v in (("mean", m), ("std", s), ("slope", sl)):
+                feats[f"{sig}_{stat}_{name}"] = v.astype(np.float32)
 
     T = df.T_scr_in_C.to_numpy()
     w24 = WINDOWS["24h"]
@@ -114,11 +115,14 @@ def build_features(df: pd.DataFrame, dp_a: float = 0.4, dp_b: float = 1.2) -> pd
     feats["regen_count_total"] = np.cumsum(starts) - np.r_[0.0, np.cumsum(starts)][gstart]
     feats["regen_per_day_24h"] = _window_sum(starts, w24, gstart) * (w24 / n24)
 
-    out = pd.concat([df[["engine_id", "timestamp"]], base, pd.DataFrame(feats)], axis=1)
-    num = out.columns.drop(["engine_id", "timestamp"])
-    out[num] = out.groupby("engine_id", observed=True)[num].transform(lambda c: c.ffill().bfill())
-    out[num] = out[num].fillna(0.0).astype(np.float32)
-    return out
+    num = pd.concat([base.astype(np.float32), pd.DataFrame(feats, index=df.index, dtype=np.float32)], axis=1)
+    del base, feats
+    key = df["engine_id"].to_numpy()
+    num = num.groupby(key).ffill()  # cythonized group fill: no per-group Python lambda / extra copies
+    num = num.groupby(key).bfill().fillna(0.0)
+    num.insert(0, "timestamp", df["timestamp"].to_numpy())
+    num.insert(0, "engine_id", df["engine_id"].to_numpy())
+    return num
 
 
 def feature_columns(feat: pd.DataFrame) -> list[str]:

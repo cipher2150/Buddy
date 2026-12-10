@@ -1,7 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(python3 -c \"import pandas,numpy,sklearn,scipy,yaml,pyarrow;print\\('ok'\\)\")"
-    ]
-  }
-}

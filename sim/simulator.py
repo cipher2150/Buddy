@@ -175,7 +175,7 @@ def main() -> None:
     else:
         df = simulate_fleet(cfg)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    df.to_parquet(args.out, compression="zstd", index=False)
+    df.to_parquet(args.out, compression="zstd", index=False, row_group_size=20_000)  # app reads per group
     print(f"wrote {len(df):,} rows, {df.engine_id.nunique()} engines -> {args.out}")
 
 

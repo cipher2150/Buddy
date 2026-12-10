@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: aftertreatment-health-monitor
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app/Home.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.10
+      - key: OMP_NUM_THREADS   # one OpenMP thread: lower RAM, and the free tier has < 1 CPU anyway
+        value: "1"
+      - key: ARROW_DEFAULT_MEMORY_POOL
+        value: system

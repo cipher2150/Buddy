@@ -1,0 +1,177 @@
+{
+  "data": {
+    "engines": 30,
+    "training_rows": 25674,
+    "stride_min": 30,
+    "simulated": true,
+    "cv": "GroupKFold(5) by engine_id"
+  },
+  "classification": {
+    "f1_macro": 0.8191,
+    "labels": [
+      "healthy",
+      "catalyst_aging",
+      "injector_clog",
+      "nox_sensor_drift",
+      "dpf_overload",
+      "dpf_crack"
+    ],
+    "confusion_matrix": [
+      [
+        12966,
+        22,
+        7,
+        39,
+        448,
+        6
+      ],
+      [
+        668,
+        2116,
+        0,
+        90,
+        1,
+        0
+      ],
+      [
+        84,
+        0,
+        2209,
+        0,
+        4,
+        0
+      ],
+      [
+        553,
+        281,
+        1,
+        1455,
+        30,
+        1
+      ],
+      [
+        1523,
+        3,
+        0,
+        0,
+        1163,
+        0
+      ],
+      [
+        101,
+        0,
+        0,
+        0,
+        0,
+        1903
+      ]
+    ],
+    "per_class_f1": {
+      "healthy": 0.8826,
+      "catalyst_aging": 0.7989,
+      "injector_clog": 0.9787,
+      "nox_sensor_drift": 0.7452,
+      "dpf_overload": 0.5366,
+      "dpf_crack": 0.9724
+    }
+  },
+  "rul": {
+    "mae_h": 30.559,
+    "rmse_h": 42.88,
+    "mae_all_rows_h": 14.781,
+    "p10_p90_coverage_raw": 0.478,
+    "conformal_target_coverage": 0.8,
+    "raw_mean_width_h": 52.68,
+    "conformal_global": {
+      "coverage_heldout_engines": 0.793,
+      "mean_width_h": 99.7,
+      "coverage_by_true_fault": {
+        "catalyst_aging": 0.939,
+        "dpf_crack": 0.814,
+        "dpf_overload": 0.598,
+        "injector_clog": 0.954,
+        "nox_sensor_drift": 0.66
+      },
+      "coverage_by_predicted_fault": {
+        "catalyst_aging": 0.834,
+        "dpf_crack": 0.798,
+        "dpf_overload": 0.761,
+        "healthy": 0.608,
+        "injector_clog": 0.963,
+        "nox_sensor_drift": 0.738
+      },
+      "margin_h": 23.93
+    },
+    "conformal_mondrian": {
+      "coverage_heldout_engines": 0.789,
+      "mean_width_h": 107.6,
+      "coverage_by_true_fault": {
+        "catalyst_aging": 0.842,
+        "dpf_crack": 0.774,
+        "dpf_overload": 0.752,
+        "injector_clog": 0.857,
+        "nox_sensor_drift": 0.72
+      },
+      "coverage_by_predicted_fault": {
+        "catalyst_aging": 0.737,
+        "dpf_crack": 0.74,
+        "dpf_overload": 0.865,
+        "healthy": 0.781,
+        "injector_clog": 0.851,
+        "nox_sensor_drift": 0.797
+      },
+      "margins_h": {
+        "_global": 23.93,
+        "catalyst_aging": 19.11,
+        "dpf_crack": 22.77,
+        "dpf_overload": 32.9,
+        "healthy": 52.41,
+        "injector_clog": 4.08,
+        "nox_sensor_drift": 31.49
+      },
+      "rows_per_category": {
+        "catalyst_aging": 2162,
+        "injector_clog": 1926,
+        "dpf_crack": 1736,
+        "healthy": 1682,
+        "nox_sensor_drift": 1408,
+        "dpf_overload": 1086
+      },
+      "min_rows_per_category": 100
+    },
+    "cap_h": 200.0
+  },
+  "anomaly": {
+    "false_alarm_rate_healthy": 0.0052,
+    "faulty_engines": 25,
+    "detected": 22,
+    "missed": 3,
+    "engines_with_pre_onset_alarm": 4,
+    "lead_time_h_median": 164.2,
+    "lead_time_h_min": 24.5,
+    "lead_time_h_by_fault_median": {
+      "catalyst_aging": 163.0,
+      "dpf_crack": 165.5,
+      "dpf_overload": 48.5,
+      "injector_clog": 217.5,
+      "nox_sensor_drift": 94.7
+    }
+  },
+  "top_features": {
+    "eta_mean_24h": 0.2132,
+    "dp_residual_mean_24h": 0.2064,
+    "eta_std_24h": 0.1433,
+    "dpf_soot_g_std_24h": 0.0481,
+    "eta_mean_1h": 0.0474,
+    "T_scr_in_C_std_24h": 0.0438,
+    "eta": 0.0436,
+    "dosing_ratio_mean_24h": 0.0396,
+    "eta_mean_6h": 0.0254,
+    "dp_residual_mean_6h": 0.0094,
+    "frac_T_250_450_24h": 0.0063,
+    "dp_residual_std_24h": 0.0051,
+    "T_scr_in_C_mean_24h": 0.0048,
+    "dpf_soot_g_slope_6h": 0.0026,
+    "dp_residual_mean_1h": 0.0022
+  }
+}
